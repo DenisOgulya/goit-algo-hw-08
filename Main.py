@@ -18,14 +18,6 @@ class AVLNode:
         self.left = None
         self.right = None
 
-    def __str__(self, level=0, prefix="Root: "):
-        ret = "\\t" * level + prefix + str(self.key) + "\\n"
-        if self.left:
-            ret += self.left.__str__(level + 1, "L--- ")
-        if self.right:
-            ret += self.right.__str__(level + 1, "R--- ")
-        return ret
-
 def get_height(node):
     if not node:
         return 0
@@ -149,7 +141,6 @@ def sum_of_values(node):
     if node is None:
         return 0
     sum = node.key + sum_of_values(node.left) + sum_of_values(node.right)
-    print (node.key)
     return sum
     
 if __name__ == "__main__":
