@@ -11,7 +11,6 @@
 # всіх значень у двійковому дереві пошуку або в 
 # AVL-дереві. Візьміть будь-яку реалізацію дерева з 
 # конспекту чи з іншого джерела.
-
 class AVLNode:
     def __init__(self, key):
         self.key = key
@@ -138,23 +137,24 @@ def delete_node(root, key):
 
     return root
 
-# Find minimum value
+# Find minimum value Task 1
 def min_value_node(node):
     current = node
     while current.left is not None:
         current = current.left
-        print(current.key)
     return current
 
-# Find sum of all values
+# Find sum of all values Task 2
 def sum_of_values(node):
     if node is None:
         return 0
-    return node.key + sum_of_values(node.left) + sum_of_values(node.right)
-
+    sum = node.key + sum_of_values(node.left) + sum_of_values(node.right)
+    print (node.key)
+    return sum
+    
 if __name__ == "__main__":
     root = None
-    keys = [10, 20, 30, 40, 5, 3, 2, 1]
+    keys = [10, 20, 30, 40, 5, 3, 2]
 
     for key in keys:
         root = insert(root, key)
